@@ -1,0 +1,149 @@
+<!doctype html>
+<html style=color-scheme:dark>
+<head>
+<title>OpenTranslate</title>
+</head>
+<meta content="width=device-width,initial-scale=1.0" name=viewport>
+<meta charset=utf-8>
+<style>
+@font-face {
+font-family: Rubik;
+font-style: normal;
+font-weight: 300 900;
+src: url(rubik.woff2)format("woff2")
+}
+body {
+opacity: .9;
+background-color: #121212;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0 auto;
+padding: 0;
+font-family: Rubik;
+display: flex;
+padding-left: 20px;
+padding-right: 20px
+}
+button {
+color: #add8e6;
+cursor: pointer;
+background-color: #4b6675;
+border: none;
+border-radius: 15px;
+width: auto;
+height: 45px;
+padding-left: 15px;
+padding-right: 15px;
+font-family: Rubik;
+font-size: 1.5rem;
+transition: all .2s
+}
+button:hover {
+filter: brightness(.9)
+}
+button:active {
+filter: brightness(1.05);
+border-radius: 22px
+}
+textarea {
+padding-top:10px;
+box-sizing: border-box;
+border: none;
+background-color: #121212;
+border: #3c3d40 1px solid;
+border-radius: 15px;
+outline: none;
+width: 100%;
+padding-left: 15px;
+font-family: Rubik;
+font-size: 2rem;
+height:170px;
+resize: none;
+}
+textarea:disabled {
+background-color: #202020;
+border: #202020 1px solid;
+}
+::selection {
+background: #376681
+}
+* {
+user-select: none
+}
+select {
+width: 100%;
+border:none;
+border-bottom: #202020 3px solid;
+background-color: #121212;
+height:30px;
+font-family: Rubik;
+font-size: 1.2rem;
+outline: none;
+padding-bottom: 5px
+}
+svg {
+vertical-align: middle;
+}
+.translate2 {
+display: none;
+font-weight: ;
+}
+@media (max-width: 800px) {
+body {
+padding-top: 50px;
+align-items: flex-start
+}
+div {
+flex-direction: column
+}
+.translate {
+display: none;
+}
+.translate2 {
+display: block;
+}
+button {
+height: 55px;
+}
+.header {
+display: none
+}
+}
+</style>
+<body>
+<div class="main" style="width:1300px;display:flex;gap:20px;flex-direction:column">
+	<a href="" style="color:#fff"> <h3 style="margin:0 0 0 15px;font-family:getrid;font-size:2rem;font-weight:400;position:fixed;top:20px;left:15px" class="header">OpenTranslate</h3> </a>
+
+    <form method="POST" style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;gap:20px">
+            <select name="sl" required>
+                <!-- FROM -->
+            </select>
+            <button style="background-color:#121212;cursor:default;height:0px" type="button"></button>
+            <select name="tl" required>
+                <!-- TO -->
+            </select>
+        </div>
+		
+        <div style="display:flex;gap:10px">
+            <textarea autofocus autocomplete=off id="search" name="q" required></textarea>
+
+            <button class="translate" type="submit">
+                <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="lightblue">
+                    <path d="m476-80 182-480h84L924-80h-84l-43-122H603L560-80h-84ZM160-200l-56-56 202-202q-35-35-63.5-80T190-640h84q20 39 40 68t48 58q33-33 68.5-92.5T484-720H40v-80h280v-80h80v80h280v80H564q-21 72-63 148t-83 116l96 98-30 82-122-125-202 201Zm468-72h144l-72-204-72 204Z"/>
+                </svg>
+            </button>
+
+            <button class="translate2" type="submit">
+                <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="lightblue">
+                    <path d="m476-80 182-480h84L924-80h-84l-43-122H603L560-80h-84ZM160-200l-56-56 202-202q-35-35-63.5-80T190-640h84q20 39 40 68t48 58q33-33 68.5-92.5T484-720H40v-80h280v-80h80v80h280v80H564q-21 72-63 148t-83 116l96 98-30 82-122-125-202 201Zm468-72h144l-72-204-72 204Z"/>
+                </svg>
+                Translate
+            </button>
+
+            <textarea disabled id="search2" name="result">Translation</textarea>
+        </div>
+    </form>
+</div>
+</body>
